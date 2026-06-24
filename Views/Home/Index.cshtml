@@ -1,0 +1,48 @@
+﻿<div class="row">
+
+    <div class="col-md-4">
+        <div class="card bg-primary text-white p-3">
+            <h4>Total Employees</h4>
+            <h2>@ViewBag.TotalEmployees</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-success text-white p-3">
+            <h4>Total Leaves</h4>
+            <h2>@ViewBag.TotalLeaves</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card bg-warning text-white p-3">
+            <h4>Pending Leaves</h4>
+            <h2>@ViewBag.PendingLeaves</h2>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6">
+            <canvas id="leaveChart"></canvas>
+        </div>
+    </div>
+
+    <script>
+            var ctx = document.getElementById('leaveChart');
+
+            new Chart(ctx, {
+                type: 'pie',
+                data: {
+                    labels: ['Pending', 'Approved', 'Rejected'],
+                    datasets: [{
+                        data: [
+                            @ViewBag.Pending,
+                            @ViewBag.Approved,
+                            @ViewBag.Rejected
+                        ],
+                        backgroundColor: ['orange', 'green', 'red']
+                    }]
+                }
+            });
+    </script>
+
+</div>

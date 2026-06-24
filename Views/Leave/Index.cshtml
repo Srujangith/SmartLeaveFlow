@@ -1,0 +1,46 @@
+﻿@model List<SmartLeaveFlow.Models.LeaveRequest>
+
+<h2>Leave Requests</h2>
+
+<table class="table table-bordered table-hover">
+
+    <thead class="table-dark">
+        <tr>
+            <th>ID</th>
+            <th>Employee</th>
+            <th>Type</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.LeaveId</td>
+                <td>@item.EmployeeId</td>
+                <td>@item.LeaveType</td>
+                <td>@item.FromDate.ToShortDateString()</td>
+                <td>@item.ToDate.ToShortDateString()</td>
+                <td>
+                    @if (item.Status == "Pending")
+                    {
+                        <a href="/Leave/Approve/@item.LeaveId" class="btn btn-success btn-sm">Approve</a>
+                        <a href="/Leave/Reject/@item.LeaveId" class="btn btn-danger btn-sm">Reject</a>
+                    }
+                    else if (item.Status == "Approved")
+                    {
+                        <span class="badge bg-success">Approved</span>
+                    }
+                    else
+                    {
+                        <span class="badge bg-danger">Rejected</span>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+
+</table>

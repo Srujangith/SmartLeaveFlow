@@ -1,0 +1,55 @@
+﻿@model SmartLeaveFlow.Models.ViewModels.RegisterVM
+
+<h2>Register</h2>
+
+<form method="post">
+    <input asp-for="FullName" class="form-control" placeholder="Full Name" />
+    <br />
+
+    <input asp-for="Email" class="form-control" placeholder="Email" />
+    <br />
+
+    <div class="input-group">
+        <input asp-for="Password"
+               type="password"
+               class="form-control"
+               id="password"
+               placeholder="Password" />
+
+        <button type="button"
+                class="btn btn-outline-secondary"
+                onclick="togglePassword()">
+            <i class="bi bi-eye" id="eyeIcon"></i>
+        </button>
+    </div>
+
+    <script>
+            function togglePassword() {
+                var password = document.getElementById("password");
+                var eyeIcon = document.getElementById("eyeIcon");
+
+                if (password.type === "password") {
+                    password.type = "text";
+                    eyeIcon.classList.remove("bi-eye");
+                    eyeIcon.classList.add("bi-eye-slash");
+                } else {
+                    password.type = "password";
+                    eyeIcon.classList.remove("bi-eye-slash");
+                    eyeIcon.classList.add("bi-eye");
+                }
+            }
+    </script>
+    <br />
+
+    <select asp-for="Role" class="form-control">
+        <option>Employee</option>
+        <option>Admin</option>
+        <option>Manager</option>
+    </select>
+
+    <br />
+    <button class="btn btn-success">Register</button>
+    <a asp-controller="Auth" asp-action="Login">
+        Already have an account? Login
+    </a>
+</form>

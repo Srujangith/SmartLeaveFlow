@@ -1,0 +1,43 @@
+﻿@model SmartLeaveFlow.Models.ViewModels.LoginVM
+
+<h2>Login</h2>
+
+<form method="post">
+    <input asp-for="Email" class="form-control" placeholder="Email" />
+    <br />
+    <div class="input-group">
+        <input asp-for="Password"
+               type="password"
+               class="form-control"
+               id="password"
+               placeholder="Password" />
+
+        <button type="button"
+                class="btn btn-outline-secondary"
+                onclick="togglePassword()">
+            <i class="bi bi-eye" id="eyeIcon"></i>
+        </button>
+    </div>
+
+    <script>
+            function togglePassword() {
+                var password = document.getElementById("password");
+                var eyeIcon = document.getElementById("eyeIcon");
+
+                if (password.type === "password") {
+                    password.type = "text";
+                    eyeIcon.classList.remove("bi-eye");
+                    eyeIcon.classList.add("bi-eye-slash");
+                } else {
+                    password.type = "password";
+                    eyeIcon.classList.remove("bi-eye-slash");
+                    eyeIcon.classList.add("bi-eye");
+                }
+            }
+    </script>
+    <br />
+
+    <button class="btn btn-primary">Login</button>
+
+    <p style="color:red">@ViewBag.Error</p>
+</form>

@@ -1,0 +1,22 @@
+﻿@model List<SmartLeaveFlow.Models.LeaveSummaryView>
+
+<h2>Leave Summary Report</h2>
+
+<table class="table table-bordered">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Total Leaves</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.FullName</td>
+                <td>@item.TotalLeaves</td>
+            </tr>
+        }
+    </tbody>
+</table>
